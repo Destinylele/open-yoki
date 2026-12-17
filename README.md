@@ -134,3 +134,21 @@ MIT，见 [LICENSE](LICENSE)。附带的第三方文件按各自的许可，见 
 | **Controller** | HTTP endpoint handler |
 | **Persistence** | Database/storage concerns |
 | **Projection** | Optimized read model for specific queries |
+
+
+## Monitoring
+
+open-yoki exposes Prometheus metrics at `/actuator/prometheus`.
+
+### Key Metrics
+- `http_server_requests_seconds` — request latency (p50/p95/p99)
+- `http_server_requests_total` — request count by status code
+- `database_connections_active` — connection pool utilization
+- `jvm_memory_used_bytes` — heap usage
+- `open-yoki_items_created_total` — business metric
+
+### Grafana Dashboard
+Import `monitoring/open-yoki-dashboard.json` for a pre-built dashboard.
+
+### Alerts
+Example Prometheus rules in `monitoring/alerts.yml`.
