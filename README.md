@@ -185,3 +185,26 @@ public class OrderMetrics {
 
 ### Grafana Dashboard
 Import `monitoring/open-yoki.json` — ready-made with 30+ panels.
+
+
+## Quick Example
+
+Here is the classic "Hello open-yoki" in under 10 lines:
+
+```java
+@RestController
+public class HelloController {
+    private final open-yokiClient open-yoki;
+
+    public HelloController(open-yokiClient open-yoki) {
+        this.open-yoki = open-yoki;
+    }
+
+    @GetMapping("/hello/{name}")
+    public Greeting hello(@PathVariable String name) {
+        return open-yoki.greet(name);
+    }
+}
+```
+
+Build, run, and open `http://localhost:8080/hello/world` — done!
